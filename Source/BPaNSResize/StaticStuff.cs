@@ -36,6 +36,8 @@ namespace BPaNSResize
 		public static GraphicData NeuralSuperchargerGraphicData_Standard_Blueprint;
 		public static GraphicData NeuralSuperchargerGraphicData_1x2 = new GraphicData();
 		public static GraphicData NeuralSuperchargerGraphicData_1x2_Blueprint;
+		public static GraphicData NeuralSuperchargerGraphicData_1x1 = new GraphicData();
+		public static GraphicData NeuralSuperchargerGraphicData_1x1_Blueprint;
 		public static FleckDef NeuralSuperchargerChargedFloorDef;
 
 		static StaticStuff()
@@ -118,6 +120,15 @@ namespace BPaNSResize
 					ref NeuralSuperchargerGraphicData_1x2_Blueprint,
 					"NeuralSupercharger/NeuralSupercharger_1x2",
 					new Vector2(1, 2),
+					shadowDataVolumeY);
+
+				// Initialize 1x1 Neural Supercharger graphic
+				MakeGraphicData(
+					NeuralSuperchargerGraphicData_Standard,
+					ref NeuralSuperchargerGraphicData_1x1,
+					ref NeuralSuperchargerGraphicData_1x1_Blueprint,
+					"NeuralSupercharger/NeuralSupercharger_1x1",
+					new Vector2(1, 1),
 					shadowDataVolumeY);
 
 				// Get Neural Supercharger charged floor effect def

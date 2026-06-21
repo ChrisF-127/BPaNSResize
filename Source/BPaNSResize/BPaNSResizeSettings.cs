@@ -29,6 +29,7 @@ namespace BPaNSResize
 	{
 		Default_1x3,
 		Modded_1x2,
+		Modded_1x1,
 	}
 	#endregion
 
@@ -333,6 +334,7 @@ namespace BPaNSResize
 			GraphicData graphicData;
 			GraphicData graphicData_Blueprint;
 			IntVec2 buildingSize;
+			IntVec3 interactionCellOffset = new IntVec3(0, 0, 2);
 			switch (value)
 			{
 				default:
@@ -346,9 +348,15 @@ namespace BPaNSResize
 					graphicData_Blueprint = StaticStuff.NeuralSuperchargerGraphicData_1x2_Blueprint;
 					buildingSize = new IntVec2(1, 2);
 					break;
+				case NeuralSuperchargerSize.Modded_1x1:
+					graphicData = StaticStuff.NeuralSuperchargerGraphicData_1x1;
+					graphicData_Blueprint = StaticStuff.NeuralSuperchargerGraphicData_1x1_Blueprint;
+					buildingSize = new IntVec2(1, 1);
+					interactionCellOffset = new IntVec3(0, 0, 1);
+					break;
 			}
 
-			ChangeDef(StaticStuff.NeuralSuperchargerDef, graphicData, graphicData_Blueprint, buildingSize);
+			ChangeDef(StaticStuff.NeuralSuperchargerDef, graphicData, graphicData_Blueprint, buildingSize, interactionCellOffset);
 			StaticStuff.NeuralSuperchargerChargedFloorDef.graphicData.drawSize = buildingSize.ToVector2();
 		}
 
